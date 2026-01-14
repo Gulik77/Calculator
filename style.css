@@ -1,0 +1,1098 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Анимированный фон */
+body::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: float 20s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0);
+    }
+    100% {
+        transform: translate(50px, 50px);
+    }
+}
+
+.calculator-container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    padding: 40px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+    max-width: 420px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+    animation: slideIn 0.5s ease-out;
+}
+
+.calculator-container.derivative-mode {
+    max-width: 1200px;
+    width: 95%;
+}
+
+.calculator-container.fraction-mode {
+    max-width: 1400px;
+    width: 95%;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    text-align: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 35px;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    position: relative;
+    padding-bottom: 15px;
+}
+
+h1::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    border-radius: 2px;
+}
+
+.display {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border: 3px solid rgba(102, 126, 234, 0.2);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+    text-align: right;
+    font-size: 42px;
+    font-weight: 700;
+    color: #2d3748;
+    min-height: 90px;
+    word-wrap: break-word;
+    overflow-x: auto;
+    box-shadow: inset 0 4px 15px rgba(0, 0, 0, 0.1),
+                0 2px 5px rgba(0, 0, 0, 0.05);
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.display:hover {
+    border-color: rgba(102, 126, 234, 0.4);
+    box-shadow: inset 0 4px 15px rgba(0, 0, 0, 0.15),
+                0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+button {
+    padding: 22px;
+    font-size: 22px;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 600;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+button:active::before {
+    width: 300px;
+    height: 300px;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+button:active {
+    transform: translateY(-1px) scale(1.02);
+}
+
+.number {
+    background: linear-gradient(135deg, #e8ecf1 0%, #d4dde8 100%);
+    color: #2d3748;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.number:hover {
+    background: linear-gradient(135deg, #d4dde8 0%, #c3cfe2 100%);
+    color: #1a202c;
+}
+
+.number:active {
+    background: linear-gradient(135deg, #c3cfe2 0%, #b0c4de 100%);
+}
+
+.operator {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.operator:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.operator:active {
+    background: linear-gradient(135deg, #5568d3 0%, #653a91 100%);
+}
+
+.equals {
+    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+    color: white;
+    grid-column: span 2;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.equals:hover {
+    background: linear-gradient(135deg, #38a169 0%, #2f855a 100%);
+    box-shadow: 0 8px 25px rgba(72, 187, 120, 0.4);
+}
+
+.equals:active {
+    background: linear-gradient(135deg, #2f855a 0%, #276749 100%);
+}
+
+.clear {
+    background: linear-gradient(135deg, #fc8181 0%, #f56565 100%);
+    color: white;
+    grid-column: span 2;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.clear:hover {
+    background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+    box-shadow: 0 8px 25px rgba(245, 101, 101, 0.4);
+}
+
+.clear:active {
+    background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
+}
+
+.zero {
+    grid-column: span 2;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 480px) {
+    .calculator-container {
+        padding: 25px;
+        border-radius: 20px;
+    }
+
+    h1 {
+        font-size: 28px;
+        margin-bottom: 25px;
+    }
+
+    .display {
+        font-size: 32px;
+        padding: 20px;
+        min-height: 70px;
+    }
+
+    button {
+        padding: 18px;
+        font-size: 18px;
+    }
+
+    .buttons {
+        gap: 12px;
+    }
+}
+
+/* Скроллбар для дисплея */
+.display::-webkit-scrollbar {
+    height: 8px;
+}
+
+.display::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+.display::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 10px;
+}
+
+.display::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+/* Меню */
+.menu-toggle {
+    position: fixed;
+    top: 25px;
+    left: 25px;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.menu-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+}
+
+.menu-toggle span {
+    width: 28px;
+    height: 3px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+.menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translate(8px, 8px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(8px, -8px);
+}
+
+.menu {
+    position: fixed;
+    top: 90px;
+    left: 25px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 15px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+    min-width: 250px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-20px);
+    transition: all 0.3s ease;
+    z-index: 999;
+    overflow: hidden;
+}
+
+.menu.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.menu-item {
+    padding: 18px 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    color: #2d3748;
+    border-bottom: 1px solid rgba(102, 126, 234, 0.1);
+    position: relative;
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.menu-item:hover {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    color: #667eea;
+    padding-left: 30px;
+}
+
+.menu-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 4px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+.menu-item:hover::before {
+    transform: scaleY(1);
+}
+
+.mode-content {
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Калькулятор производных */
+.derivative-input-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.derivative-input-container label {
+    font-weight: 600;
+    color: #2d3748;
+    font-size: 14px;
+}
+
+.function-input {
+    padding: 15px;
+    border: 3px solid rgba(102, 126, 234, 0.2);
+    border-radius: 12px;
+    font-size: 16px;
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+    transition: all 0.3s ease;
+    color: #2d3748;
+}
+
+.function-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+    background: #ffffff;
+}
+
+.derivative-button {
+    margin-top: 10px;
+    padding: 18px;
+    font-size: 18px;
+}
+
+.result-display {
+    margin-top: 25px;
+    padding: 20px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border: 3px solid rgba(102, 126, 234, 0.2);
+    border-radius: 15px;
+    box-shadow: inset 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.result-label {
+    font-weight: 600;
+    color: #667eea;
+    margin-bottom: 10px;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.result-value {
+    font-size: 20px;
+    color: #2d3748;
+    font-family: 'Courier New', monospace;
+    word-wrap: break-word;
+    min-height: 40px;
+    line-height: 1.5;
+}
+
+.help-text {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(102, 126, 234, 0.05);
+    border-left: 4px solid #667eea;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #4a5568;
+    line-height: 1.8;
+}
+
+.help-text strong {
+    color: #667eea;
+}
+
+/* График */
+.graph-container {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.graph-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.graph-controls label {
+    font-weight: 600;
+    color: #2d3748;
+    font-size: 14px;
+}
+
+.graph-range-input {
+    padding: 8px 12px;
+    border: 2px solid rgba(102, 126, 234, 0.2);
+    border-radius: 8px;
+    font-size: 14px;
+    width: 80px;
+    transition: all 0.3s ease;
+}
+
+.graph-range-input:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.graph-update-btn {
+    padding: 8px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.graph-update-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.graph-legend {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #2d3748;
+    font-weight: 500;
+}
+
+.legend-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+#graphCanvas {
+    max-width: 100%;
+    height: auto;
+}
+
+.graph-button {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%) !important;
+}
+
+.graph-button:hover {
+    background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%) !important;
+    box-shadow: 0 8px 25px rgba(245, 87, 108, 0.4) !important;
+}
+
+/* Калькулятор дробей */
+.fraction-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.fraction-input-section {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.fraction-calculation-area {
+    background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+    border: 3px solid rgba(102, 126, 234, 0.2);
+    border-radius: 20px;
+    padding: 40px 50px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    min-height: 250px;
+    width: 100%;
+}
+
+.fraction-example-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding: 15px;
+    width: 100%;
+    min-width: 100%;
+}
+
+.fraction-answer-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding-top: 20px;
+    border-top: 2px solid rgba(102, 126, 234, 0.2);
+}
+
+.fraction-input-vertical {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    min-width: 100px;
+}
+
+.fraction-input-num,
+.fraction-input-den {
+    width: 80px;
+    padding: 10px;
+    border: 2px solid rgba(102, 126, 234, 0.3);
+    border-radius: 8px;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    font-family: 'Courier New', monospace;
+    transition: all 0.3s ease;
+    background: white;
+    color: #2d3748;
+}
+
+.fraction-input-num {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    border-bottom: none;
+}
+
+.fraction-input-den {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    border-top: none;
+}
+
+.fraction-input-num:focus,
+.fraction-input-den:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+    z-index: 1;
+    position: relative;
+}
+
+.fraction-line-horizontal {
+    width: 80px;
+    height: 2px;
+    background: #667eea;
+    margin: 0;
+}
+
+.fraction-operator-inline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 80px;
+}
+
+.fraction-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.fraction-operator-select {
+    padding: 8px 12px;
+    border: 2px solid rgba(102, 126, 234, 0.3);
+    border-radius: 8px;
+    font-size: 24px;
+    font-weight: 700;
+    background: white;
+    color: #667eea;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 60px;
+    text-align: center;
+}
+
+.fraction-operator-select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+}
+
+.fraction-remove-btn {
+    width: 35px;
+    height: 35px;
+    border: 2px solid #f56565;
+    border-radius: 50%;
+    background: white;
+    color: #f56565;
+    font-size: 24px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    line-height: 1;
+    padding: 0;
+}
+
+.fraction-remove-btn:hover {
+    background: #f56565;
+    color: white;
+    transform: scale(1.1);
+}
+
+.fraction-add-btn {
+    padding: 15px 25px;
+    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.fraction-add-btn:hover {
+    background: linear-gradient(135deg, #38a169 0%, #2f855a 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(72, 187, 120, 0.4);
+}
+
+.operator-display {
+    font-size: 36px;
+    font-weight: 700;
+    color: #667eea;
+    text-align: center;
+}
+
+.fraction-result-display {
+    font-size: 40px;
+    font-weight: 700;
+    color: #2d3748;
+    text-align: center;
+    font-family: 'Courier New', monospace;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fraction-result-display .fraction-number {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.fraction-result-display .fraction-numerator {
+    border-bottom: 3px solid #2d3748;
+    padding: 0 15px 5px 15px;
+    line-height: 1.2;
+}
+
+.fraction-result-display .fraction-denominator {
+    padding: 5px 15px 0 15px;
+    line-height: 1.2;
+}
+
+.fraction-result-display .fraction-whole {
+    margin-right: 8px;
+    display: inline-block;
+}
+
+.fraction-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.operator-buttons-frac {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.frac-op-btn {
+    padding: 18px;
+    font-size: 24px;
+    font-weight: 700;
+    border: 3px solid rgba(102, 126, 234, 0.2);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.frac-op-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    border-color: #667eea;
+}
+
+.frac-op-btn.active {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.3);
+}
+
+.fraction-action-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.fraction-calculate-btn {
+    flex: 1;
+    padding: 18px;
+    font-size: 20px;
+}
+
+.fraction-clear-btn {
+    flex: 1;
+    padding: 18px;
+    font-size: 18px;
+}
+
+/* Виртуальная клавиатура */
+.derivative-wrapper {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+.derivative-input-container {
+    flex: 1;
+    min-width: 400px;
+}
+
+.math-keyboard {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    min-width: 320px;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: sticky;
+    top: 20px;
+}
+
+.keyboard-section {
+    margin-bottom: 20px;
+}
+
+.keyboard-section:last-child {
+    margin-bottom: 0;
+}
+
+.section-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #667eea;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid rgba(102, 126, 234, 0.2);
+}
+
+.keyboard-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.keyboard-row:last-child {
+    margin-bottom: 0;
+}
+
+.keyboard-btn {
+    flex: 1;
+    padding: 12px 8px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 2px solid rgba(102, 126, 234, 0.2);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: white;
+    color: #2d3748;
+    min-height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.keyboard-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    border-color: #667eea;
+}
+
+.keyboard-btn:active {
+    transform: translateY(0);
+}
+
+.number-btn {
+    background: linear-gradient(135deg, #e8ecf1 0%, #d4dde8 100%);
+    color: #2d3748;
+}
+
+.number-btn:hover {
+    background: linear-gradient(135deg, #d4dde8 0%, #c3cfe2 100%);
+}
+
+.variable-btn {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    color: #92400e;
+}
+
+.variable-btn:hover {
+    background: linear-gradient(135deg, #fde68a 0%, #fcd34d 100%);
+    border-color: #f59e0b;
+}
+
+.function-btn {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    color: #1e40af;
+    font-size: 12px;
+}
+
+.function-btn:hover {
+    background: linear-gradient(135deg, #bfdbfe 0%, #93c5fd 100%);
+    border-color: #3b82f6;
+}
+
+.control-btn {
+    background: linear-gradient(135deg, #fecaca 0%, #fca5a5 100%);
+    color: #991b1b;
+}
+
+.control-btn:hover {
+    background: linear-gradient(135deg, #fca5a5 0%, #f87171 100%);
+    border-color: #ef4444;
+}
+
+.clear-btn {
+    flex: 2;
+}
+
+/* Скроллбар для клавиатуры */
+.math-keyboard::-webkit-scrollbar {
+    width: 8px;
+}
+
+.math-keyboard::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+}
+
+.math-keyboard::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 10px;
+}
+
+.math-keyboard::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 1200px) {
+    .derivative-wrapper {
+        flex-direction: column;
+    }
+
+    .math-keyboard {
+        position: relative;
+        width: 100%;
+        min-width: auto;
+        max-height: none;
+    }
+
+    .derivative-input-container {
+        min-width: auto;
+    }
+
+    .calculator-container.derivative-mode {
+        max-width: 600px;
+    }
+
+    .calculator-container.fraction-mode {
+        max-width: 800px;
+    }
+}
+
+@media (max-width: 480px) {
+    .menu-toggle {
+        top: 15px;
+        left: 15px;
+        width: 45px;
+        height: 45px;
+    }
+
+    .menu {
+        top: 75px;
+        left: 15px;
+        right: 15px;
+        min-width: auto;
+    }
+
+    .calculator-container {
+        padding: 25px;
+        border-radius: 20px;
+    }
+
+    .calculator-container.derivative-mode {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 28px;
+        margin-bottom: 25px;
+    }
+
+    .display {
+        font-size: 32px;
+        padding: 20px;
+        min-height: 70px;
+    }
+
+    button {
+        padding: 18px;
+        font-size: 18px;
+    }
+
+    .buttons {
+        gap: 12px;
+    }
+
+    .function-input {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    .result-value {
+        font-size: 16px;
+    }
+
+    .math-keyboard {
+        padding: 15px;
+    }
+
+    .keyboard-btn {
+        padding: 10px 6px;
+        font-size: 12px;
+        min-height: 40px;
+    }
+
+    .derivative-wrapper {
+        gap: 15px;
+    }
+}
+

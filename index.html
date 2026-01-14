@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Многофункциональный веб-калькулятор: обычный калькулятор, калькулятор производных с графиками и калькулятор дробей">
+    <meta name="keywords" content="калькулятор, производные, дроби, математика, графики">
+    <meta name="author" content="Calculator Project">
+    <title>Калькулятор - Многофункциональный веб-калькулятор</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="menu-toggle" id="menuToggle" onclick="toggleMenu()">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+    <div class="menu" id="menu">
+        <div class="menu-item" onclick="switchMode('calculator')">Обычный калькулятор</div>
+        <div class="menu-item" onclick="switchMode('derivative')">Калькулятор производных</div>
+        <div class="menu-item" onclick="switchMode('fraction')">Калькулятор дробей</div>
+    </div>
+    <div class="calculator-container" id="calculatorContainer">
+        <h1 id="modeTitle">Калькулятор</h1>
+        
+        <!-- Обычный калькулятор -->
+        <div id="basicCalculator" class="mode-content">
+            <div class="display" id="display">0</div>
+            <div class="buttons">
+                <button class="clear" onclick="clearDisplay()">Очистить</button>
+                <button class="operator" onclick="deleteLast()">⌫</button>
+                <button class="operator" onclick="appendOperator('/')">÷</button>
+                
+                <button class="number" onclick="appendNumber('7')">7</button>
+                <button class="number" onclick="appendNumber('8')">8</button>
+                <button class="number" onclick="appendNumber('9')">9</button>
+                <button class="operator" onclick="appendOperator('*')">×</button>
+                
+                <button class="number" onclick="appendNumber('4')">4</button>
+                <button class="number" onclick="appendNumber('5')">5</button>
+                <button class="number" onclick="appendNumber('6')">6</button>
+                <button class="operator" onclick="appendOperator('-')">−</button>
+                
+                <button class="number" onclick="appendNumber('1')">1</button>
+                <button class="number" onclick="appendNumber('2')">2</button>
+                <button class="number" onclick="appendNumber('3')">3</button>
+                <button class="operator" onclick="appendOperator('+')">+</button>
+                
+                <button class="number zero" onclick="appendNumber('0')">0</button>
+                <button class="number" onclick="appendDecimal()">.</button>
+                <button class="equals" onclick="calculate()">=</button>
+            </div>
+        </div>
+
+        <!-- Калькулятор производных -->
+        <div id="derivativeCalculator" class="mode-content" style="display: none;">
+            <div class="derivative-wrapper">
+                <div class="derivative-input-container">
+                    <label for="functionInput">Введите функцию (используйте x как переменную):</label>
+                    <input type="text" id="functionInput" class="function-input" placeholder="Например: x^2, sin(x), x^3+2*x" />
+                    
+                    <label for="pointInput" style="margin-top: 15px;">Вычислить производную в точке (оставьте пустым для общей формулы):</label>
+                    <input type="number" id="pointInput" class="function-input" placeholder="Например: 2" step="any" />
+                    
+                    <div style="display: flex; gap: 10px; margin-top: 10px;">
+                        <button class="equals derivative-button" onclick="calculateDerivative()" style="flex: 1;">Вычислить производную</button>
+                        <button class="equals derivative-button graph-button" onclick="plotGraph()" style="flex: 1; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">Построить график</button>
+                    </div>
+                    
+                    <div class="result-display" id="derivativeResult">
+                        <div class="result-label">Результат:</div>
+                        <div class="result-value" id="derivativeValue">Введите функцию</div>
+                    </div>
+                    
+                    <div class="graph-container" id="graphContainer" style="display: none; margin-top: 25px;">
+                        <div class="graph-controls">
+                            <label for="graphRangeStart">От:</label>
+                            <input type="number" id="graphRangeStart" value="-10" step="1" class="graph-range-input">
+                            <label for="graphRangeEnd">До:</label>
+                            <input type="number" id="graphRangeEnd" value="10" step="1" class="graph-range-input">
+                            <label for="graphStep">Шаг:</label>
+                            <input type="number" id="graphStep" value="0.1" step="0.1" min="0.01" class="graph-range-input">
+                            <button class="graph-update-btn" onclick="plotGraph()">Обновить</button>
+                        </div>
+                        <div class="graph-legend">
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #667eea;"></span>
+                                <span>Исходная функция</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="legend-color" style="background: #f5576c;"></span>
+                                <span>Производная</span>
+                            </div>
+                        </div>
+                        <canvas id="graphCanvas"></canvas>
+                    </div>
+                    
+                    <div class="help-text">
+                        <strong>Примеры функций:</strong><br>
+                        • x^2 - квадрат<br>
+                        • x^3 - куб<br>
+                        • 2*x+5 - линейная функция<br>
+                        • x^2+3*x-1 - квадратичная<br>
+                        • sin(x) - синус<br>
+                        • cos(x) - косинус<br>
+                        • exp(x) - экспонента<br>
+                        • ln(x) - натуральный логарифм
+                    </div>
+                </div>
+                
+                <!-- Виртуальная клавиатура -->
+                <div class="math-keyboard" id="mathKeyboard">
+                    <div class="keyboard-section">
+                        <div class="section-title">Операции</div>
+                        <div class="keyboard-row">
+                            <button class="keyboard-btn" onclick="insertText('+')">+</button>
+                            <button class="keyboard-btn" onclick="insertText('-')">−</button>
+                            <button class="keyboard-btn" onclick="insertText('*')">×</button>
+                            <button class="keyboard-btn" onclick="insertText('/')">÷</button>
+                        </div>
+                        <div class="keyboard-row">
+                            <button class="keyboard-btn" onclick="insertText('^')">x^n</button>
+                            <button class="keyboard-btn" onclick="insertText('(')">(</button>
+                            <button class="keyboard-btn" onclick="insertText(')')">)</button>
+                            <button class="keyboard-btn" onclick="insertText('.')">.</button>
+                        </div>
+                    </div>
+                    
+                    <div class="keyboard-section">
+                        <div class="section-title">Переменные</div>
+                        <div class="keyboard-row">
+                            <button class="keyboard-btn variable-btn" onclick="insertText('x')">x</button>
+                            <button class="keyboard-btn variable-btn" onclick="insertText('y')">y</button>
+                            <button class="keyboard-btn variable-btn" onclick="insertText('z')">z</button>
+                            <button class="keyboard-btn variable-btn" onclick="insertText('a')">a</button>
+                        </div>
+                        <div class="keyboard-row">
+                            <button class="keyboard-btn variable-btn" onclick="insertText('b')">b</button>
+                            <button class="keyboard-btn variable-btn" onclick="insertText('c')">c</button>
+                            <button class="keyboard-btn variable-btn" onclick="insertText('t')">t</button>
+                            <button class="keyboard-btn variable-btn" onclick="insertText('n')">n</button>
+                        </div>
+                    </div>
+                    
+                    <div class="keyboard-section">
+                        <div class="section-title">Тригонометрия</div>
+                        <div class="keyboard-row">
+                            <button class="keyboard-btn function-btn" onclick="insertFunction('sin')">sin</button>
+                            <button class="keyboard-btn function-btn" onclick="insertFunction('cos')">cos</button>
+                            <button class="keyboard-btn function-btn" onclick="insertFunction('tan')">tan</button>
+                            <button class="keyboard-btn function-btn" onclick="insertFunction('cot')">cot</button>
+                        </div>
+                        <div class="keyboard-row">
+                            <button class="keyboard-btn function-btn" onclick="insertFunction('sec')">sec</button>
+                            <button class="keyboard-btn function-btn" onclick="insertFunction('csc')">csc</button>
+                            <button class="keyboard-btn function-btn" onclick="insertFunction('arcsin')">arcsin</button>
+                            <button class="keyboard-btn function-btn" onclick="insertFunction('arccos')">arccos</button>
+                        </div>
+                    </div>
+                    
+                    <div class="keyboard-section">
+                        <div class="section-title">Другие функции</div>
+                        <div class="keyboard-row">
+                            <button class="keyboard-btn function-btn" onclick="insertFunction('exp')">exp</button>
+                            <button class="keyboard-btn function-btn" onclick="insertFunction('ln')">ln</button>
+                            <button class="keyboard-btn function-btn" onclick="insertFunction('log')">log</button>
+                            <button class="keyboard-btn function-btn" onclick="insertFunction('sqrt')">√</button>
+                        </div>
+                        <div class="keyboard-row">
+                            <button class="keyboard-btn function-btn" onclick="insertFunction('abs')">|x|</button>
+                            <button class="keyboard-btn" onclick="insertText('π')">π</button>
+                            <button class="keyboard-btn" onclick="insertText('e')">e</button>
+                            <button class="keyboard-btn" onclick="insertText('∞')">∞</button>
+                        </div>
+                    </div>
+                    
+                    <div class="keyboard-section">
+                        <div class="section-title">Цифры</div>
+                        <div class="keyboard-row">
+                            <button class="keyboard-btn number-btn" onclick="insertText('0')">0</button>
+                            <button class="keyboard-btn number-btn" onclick="insertText('1')">1</button>
+                            <button class="keyboard-btn number-btn" onclick="insertText('2')">2</button>
+                            <button class="keyboard-btn number-btn" onclick="insertText('3')">3</button>
+                        </div>
+                        <div class="keyboard-row">
+                            <button class="keyboard-btn number-btn" onclick="insertText('4')">4</button>
+                            <button class="keyboard-btn number-btn" onclick="insertText('5')">5</button>
+                            <button class="keyboard-btn number-btn" onclick="insertText('6')">6</button>
+                            <button class="keyboard-btn number-btn" onclick="insertText('7')">7</button>
+                        </div>
+                        <div class="keyboard-row">
+                            <button class="keyboard-btn number-btn" onclick="insertText('8')">8</button>
+                            <button class="keyboard-btn number-btn" onclick="insertText('9')">9</button>
+                            <button class="keyboard-btn control-btn" onclick="deleteFromInput()">⌫</button>
+                            <button class="keyboard-btn control-btn clear-btn" onclick="clearInput()">Очистить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Калькулятор дробей -->
+        <div id="fractionCalculator" class="mode-content" style="display: none;">
+            <div class="fraction-wrapper">
+                <div class="fraction-input-section">
+                    <div class="fraction-calculation-area">
+                        <!-- Пример в одну строку -->
+                        <div class="fraction-example-row" id="fractionExampleRow">
+                            <!-- Дроби будут добавляться динамически -->
+                        </div>
+                        
+                        <!-- Ответ под примером -->
+                        <div class="fraction-answer-row">
+                            <div class="fraction-result-display" id="fractionResultText">?</div>
+                        </div>
+                    </div>
+
+                    <!-- Кнопки управления -->
+                    <div class="fraction-controls">
+                        <button class="fraction-add-btn" onclick="addFraction()">+ Добавить дробь</button>
+                        
+                        <div class="fraction-action-buttons">
+                            <button class="equals fraction-calculate-btn" onclick="calculateFraction()">Вычислить</button>
+                            <button class="clear fraction-clear-btn" onclick="clearFraction()">Очистить</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
