@@ -34,8 +34,8 @@
 
 1. Клонируйте репозиторий:
 ```bash
-git clone https://github.com/yourusername/culculator.git
-cd culculator
+git clone https://github.com/Gulik77/Calculator.git
+cd Calculator
 ```
 
 2. Откройте `index.html` в браузере:
@@ -52,12 +52,12 @@ cd culculator
 2. Выберите "Pages" в меню слева
 3. В разделе "Source" выберите ветку `main` (или `master`)
 4. Нажмите "Save"
-5. Ваш сайт будет доступен по адресу: `https://yourusername.github.io/culculator/`
+5. Ваш сайт будет доступен по адресу: `https://Gulik77.github.io/Calculator/`
 
 ## 📁 Структура проекта
 
 ```
-culculator/
+Calculator/
 ├── index.html          # Главный HTML файл
 ├── style.css           # Стили и оформление
 ├── script.js           # JavaScript логика
@@ -150,5 +150,3 @@ culculator/
 ---
 
 ⭐ Если проект был полезен, поставьте звезду!
-# Calculator
-# Calculator
